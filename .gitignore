@@ -1,0 +1,6 @@
+answers.jsonl
+*.log
+.DS_Store
+.env
+secrets.*
+_снимки/

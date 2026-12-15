@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FF6B6B">
+<meta name="robots" content="index,follow">
+<title>У меня к тебе вопрос 💌</title>
+<meta name="description" content="Личное приглашение-открытка: вопрос, пара шагов и сюрприз на финале.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/vibe.css">
+</head>
+<body>
+
+<div class="bg"><div id="petals" class="petals"></div></div>
+
+<main class="stage">
+
+  <!-- 0. КОД ДОСТУПА -->
+  <section class="screen on" id="sPin">
+    <div class="intro pinwrap">
+      <div class="pinlock">🔒</div>
+      <p class="lead">Это личное приглашение.<br>Введи код из четырёх цифр.</p>
+      <div class="pindots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <div class="keypad" id="keypad">
+        <button type="button" data-k="1">1</button>
+        <button type="button" data-k="2">2</button>
+        <button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button>
+        <button type="button" data-k="5">5</button>
+        <button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button>
+        <button type="button" data-k="8">8</button>
+        <button type="button" data-k="9">9</button>
+        <span class="keyspace"></span>
+        <button type="button" data-k="0">0</button>
+        <button type="button" data-k="del" aria-label="Стереть">⌫</button>
+      </div>
+      <p class="hint" id="pinHint"></p>
+    </div>
+  </section>
+
+  <!-- ВСТУПЛЕНИЕ -->
+  <section class="screen" id="s0">
+    <div class="intro">
+      <p class="lead" id="introLead">Тут кое-что для тебя.<br>Только не спеши — сначала согрей.</p>
+      <button class="heart" id="warmHeart" aria-label="Нажми на сердечко">❤</button>
+      <div class="heartdots" id="heartDots"></div>
+      <p class="hint" id="warmHint">Нажми три раза на сердечко</p>
+      <div class="cats" id="cats">
+        <img class="cat-sticker" src="img/cat-play.webp" alt="" width="368" height="226">
+        <img class="cat-sticker" src="img/cat-love.webp" alt="" width="418" height="276">
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ВОПРОС -->
+  <section class="screen" id="s1">
+    <div class="card">
+      <div class="photo" id="photoWrap"><img id="photo" alt=""></div>
+      <h1 class="q" id="question">У меня к тебе вопрос 💌</h1>
+      <div class="btnrow" id="btnrow">
+        <button class="btn yes" id="yesBtn">Да!</button>
+        <button class="btn no" id="noBtn">Нет</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ШАГ СЦЕНАРИЯ (один экран на все шаги) -->
+  <section class="screen" id="sStep">
+    <div class="card">
+      <div class="scene-row" id="stepScene" hidden>
+        <img class="scene" id="stepImg" alt="">
+        <img class="scene" id="stepImg2" alt="">
+      </div>
+      <h2 class="step" id="stepTitle"></h2>
+      <p class="sub" id="stepSub"></p>
+      <div class="acts" id="stepChips"></div>
+      <div class="ownwrap" id="ownWrap" hidden>
+        <input class="owninput" id="ownInput" type="text" maxlength="80" autocomplete="off">
+      </div>
+      <button class="btn yes wide" id="stepNext" disabled>Дальше →</button>
+    </div>
+  </section>
+
+  <!-- 3. ФИНАЛ -->
+  <section class="screen" id="s5">
+    <div class="card final">
+      <div class="bigemoji" id="finalEmoji">🎉</div>
+      <h2 class="step" id="finalTitle">Ура! 💛</h2>
+      <video class="final-video" id="finalVideo" width="576" height="1024"
+             autoplay muted loop playsinline preload="metadata"></video>
+      <p class="finaltext" id="finalText"></p>
+      <button class="envelope" id="envelope">
+        <span class="envicon">💌</span>
+        <span id="envLabel">тут ещё кое-что для тебя</span>
+      </button>
+      <p class="secret" id="secret"></p>
+      <img class="cat-sticker cat-final" id="finalCat" src="img/cat-lie.webp" alt="" width="346" height="308">
+      <p class="signed" id="signedWrap" hidden>— <span id="signedBy"></span></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="brandfoot" id="brandFoot" hidden>
+  <a id="brandLink" href="#"></a>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/params.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

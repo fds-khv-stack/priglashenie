@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Конструктор приглашения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/constructor.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">конструктор приглашения<span>шаблон · открытка</span></div>
+  <div class="top-actions">
+    <button class="btn primary" id="copyBtn">Скопировать ссылку</button>
+    <button class="btn" id="openBtn">Открыть</button>
+    <button class="btn ghost" id="resetBtn" title="Вернуть значения по умолчанию">Сброс</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel">
+
+    <div class="group">
+      <h2>Кому и от кого</h2>
+      <div class="row">
+        <label>Имя гостя<input id="guestName" autocomplete="off" placeholder="можно пусто"></label>
+        <label>Подпись<input id="senderName" autocomplete="off" placeholder="например, Саша"></label>
+      </div>
+      <label>Код доступа (4 цифры, пусто — без кода)<input id="pin" autocomplete="off" inputmode="numeric" maxlength="4" placeholder="0000"></label>
+      <p class="hint">По умолчанию код <code>0000</code>. Это не защита, а милый ритуал — код видно в исходнике.</p>
+    </div>
+
+    <div class="group">
+      <h2>Вступление</h2>
+      <label>Текст на входе<textarea id="introLead" rows="2"></textarea></label>
+      <div class="row">
+        <label>Символ кнопки-сердечка<input id="introGlyph" autocomplete="off" maxlength="4"></label>
+        <label>Сколько раз нажать (0 — без вступления)<input id="introTaps" type="number" min="0" max="9"></label>
+      </div>
+      <label>Подсказки после каждого нажатия — по строке<textarea id="introHints" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" id="introCats"> Котики на входе</label>
+    </div>
+
+    <div class="group">
+      <h2>Вопрос</h2>
+      <label>Вопрос<textarea id="qText" rows="2"></textarea></label>
+      <p class="hint"><code>{name}</code> — имя гостя, <code>{sender}</code> — подпись.</p>
+      <div class="row">
+        <label>Кнопка «Да»<input id="qYes" autocomplete="off"></label>
+        <label>Кнопка «Нет»<input id="qNo" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <label>Фото/гифка над вопросом (путь или URL)<input id="qPhoto" autocomplete="off"></label>
+        <label>Кнопка «Нет» ведёт себя
+          <select id="noMode">
+            <option value="runaway">Убегает</option>
+            <option value="shrink">Уменьшается</option>
+            <option value="split">Размножается</option>
+            <option value="kiss">Исчезает с 😘</option>
+          </select>
+        </label>
+      </div>
+      <label>Фразы кнопки «Нет» — по строке<textarea id="qNoReplies" rows="3"></textarea></label>
+    </div>
+
+    <div class="group">
+      <h2>Сценарий</h2>
+      <label>Готовый сценарий
+        <select id="preset">
+          <option value="">Не менять</option>
+          <option value="date">Свидание</option>
+          <option value="bday">День рождения</option>
+          <option value="anniv">Годовщина</option>
+        </select>
+      </label>
+      <p class="hint">Сценарий — это шаги подряд. В каждом шаге варианты пишутся по строке:
+        <code>🍷 Вино</code>. Ветвление: <code>🏠 Дома → 3</code> — вариант ведёт на шаг 3.
+        Без стрелки шаг идёт туда, что указано в «Далее».</p>
+      <div id="steps"></div>
+      <button class="btn" id="addStep" type="button">+ Добавить шаг</button>
+    </div>
+
+    <div class="group">
+      <h2>Финал</h2>
+      <div class="row">
+        <label>Эмодзи<input id="finalEmoji" autocomplete="off" maxlength="4"></label>
+        <label>Заголовок<input id="finalTitle" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <label>Видео (путь или URL, пусто — без видео)<input id="finalVideo" autocomplete="off"></label>
+        <label>Постер видео<input id="finalPoster" autocomplete="off"></label>
+      </div>
+      <label>Надпись на конверте<input id="finalEnvelope" autocomplete="off"></label>
+      <label>Секретное сообщение в конверте (пусто — без конверта)<textarea id="finalSecret" rows="2"></textarea></label>
+      <label class="check"><input type="checkbox" id="finalCats"> Котик на финале</label>
+    </div>
+
+    <div class="group">
+      <h2>Оформление</h2>
+      <div class="themes" id="themeCards"></div>
+      <div class="row">
+        <label>Шрифт заголовков
+          <select id="font">
+            <option value="geo">Геометричный (Unbounded)</option>
+            <option value="script">Рукописный (Caveat)</option>
+            <option value="serif">Классический (serif)</option>
+          </select>
+        </label>
+        <label class="check" style="align-self:end"><input type="checkbox" id="petals"> Лепестки на фоне</label>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>Бренд внизу страницы</h2>
+      <div class="row">
+        <label>Название (пусто — не показывать)<input id="brandName" autocomplete="off" placeholder="моя мастерская"></label>
+        <label>Ссылка<input id="brandUrl" autocomplete="off" placeholder="https://…"></label>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>Куда приходит ответ</h2>
+      <label>Канал
+        <select id="channel">
+          <option value="none">Никуда (итог на экране)</option>
+          <option value="telegram">Telegram</option>
+          <option value="email">Email</option>
+          <option value="max">MAX</option>
+        </select>
+      </label>
+
+      <div id="dvTg" hidden>
+        <div class="row">
+          <label>Токен бота (@BotFather)<input id="tgToken" autocomplete="off" placeholder="123456:ABC…"></label>
+          <label>chat_id получателя<input id="tgChat" autocomplete="off" placeholder="127419156"></label>
+        </div>
+        <p class="hint">Свой chat_id узнать у @userinfobot. Токен едет в ссылке приглашения — бери отдельного бота.</p>
+      </div>
+
+      <div id="dvEmail" hidden>
+        <label>Почта для ответов<input id="email" autocomplete="off" inputmode="email" placeholder="name+invite@gmail.com"></label>
+        <p class="hint">FormSubmit: после первого ответа на почту придёт письмо «Activate Form» — нажать один раз.
+          Адрес виден в ссылке.</p>
+      </div>
+
+      <div id="dvMax" hidden>
+        <div class="row">
+          <label>Токен бота MAX<input id="maxToken" autocomplete="off" placeholder="из business.max.ru"></label>
+          <label>user_id получателя<input id="maxUser" autocomplete="off"></label>
+        </div>
+        <p class="hint">Бот в MAX создаётся через верифицированный профиль (самозанятый/ИП/организация) на business.max.ru;
+          токен появляется после модерации. Сообщение уходит через platform-api2.max.ru и, если браузер режет
+          запрос (CORS), останется только в консоли — тогда нужен прокси.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="side">
+    <div class="phone">
+      <div class="phone-bar"><span>превью</span><span id="phoneSize">390×760</span></div>
+      <iframe id="preview" title="Превью приглашения"></iframe>
+    </div>
+    <label class="linkbox">Готовая ссылка
+      <textarea id="linkOut" rows="3" readonly></textarea>
+    </label>
+    <p class="hint" id="lenHint"></p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast">Ссылка скопирована</div>
+
+<script src="js/params.js"></script>
+<script src="js/constructor.js"></script>
+</body>
+</html>
