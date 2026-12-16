@@ -153,6 +153,7 @@ function yes() {
   hearts($('yesBtn'));
   const steps = C.steps || [];
   visitGuard = 0;
+  order = [];
   if (steps.length) renderStep(steps[0]);
   else finish();
 }
@@ -209,6 +210,7 @@ function hearts(anchor) {
 
 /* ---------- шаги сценария ---------- */
 let answers = {};      // id шага -> { picked: [подписи], own: '', optionId }
+let order = [];        // порядок пройденных шагов (для сводки)
 let current = null;    // текущий шаг
 let visitGuard = 0;
 
@@ -230,6 +232,7 @@ function renderStep(step) {
   visitGuard++;
   if (visitGuard > 64) { finish(); return; }
   current = step;
+  if (!order.includes(step.id)) order.push(step.id);
   show('sStep');
 
   const st = step;
@@ -307,7 +310,11 @@ function leave(step) {
 /* ---------- сводка ответов ---------- */
 function summaryLines() {
   const lines = [];
-  (C.steps || []).forEach((s) => {
+  const seen = (C.steps || []).slice().sort((x, y) => {
+    const ix = order.indexOf(x.id), iy = order.indexOf(y.id);
+    return (ix < 0 ? 999 : ix) - (iy < 0 ? 999 : iy);
+  });
+  seen.forEach((s) => {
     const a = answers[s.id];
     if (!a) return;
     const parts = a.picked.slice();
