@@ -410,6 +410,11 @@ async function sendAnswer(text) {
         body: JSON.stringify({ text })
       });
       if (!r.ok) console.warn('[invite] max ответ:', r.status);
+    } else if (ch === 'whatsapp' && d.whatsapp && d.whatsapp.phone && d.whatsapp.apiKey) {
+      // CallMeBot: привязка номера разовая — см. README
+      const wa = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(d.whatsapp.phone) +
+        '&text=' + encodeURIComponent(text) + '&apikey=' + encodeURIComponent(d.whatsapp.apiKey);
+      await fetch(wa, { mode: 'no-cors' });
     } else {
       console.info('[invite] ответ (канал не настроен):\n' + text);
     }

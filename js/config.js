@@ -121,16 +121,20 @@ window.CONFIG = {
     cats: true                           // котик на финале
   },
 
-  /* --- КУДА ПРИХОДИТ ОТВЕТ ---
-     channel: none | email | telegram | max
-     email    — FormSubmit: один раз нажать «Activate Form» в письме после первого ответа.
-     telegram — токен бота от @BotFather + chat_id получателя.
-     max      — токен бота из business.max.ru (MAX для партнёров) + user_id получателя.
-     Данные едут в ссылке приглашения (в её #хвосте) — не пересылай ссылку посторонним. */
+  /* --- КУДА ПРИХОДИТ УВЕДОМЛЕНИЕ, КОГДА ГОСТЬ ПРОШЁЛ ОТКРЫТКУ ---
+     Это твой канал — того, кто отправил приглашение.
+     channel: none | telegram | max | whatsapp | email
+     telegram — токен бота от @BotFather + твой chat_id (узнать у @userinfobot).
+     max      — токен бота из business.max.ru + твой user_id.
+     whatsapp — API-ключ CallMeBot + номер телефона в формате 7914... Число работает только
+                после разовой привязки в WhatsApp: написать «I allow callmebot to send me messages»
+                на +34 644 51 95 23 и получить apikey в ответ.
+     email    — FormSubmit: адрес почты; один раз нажать «Activate Form» в письме. */
   delivery: {
     channel: 'none',
     email: '',
     tg: { token: '', chat: '' },
-    max: { token: '', userId: '' }
+    max: { token: '', userId: '' },
+    whatsapp: { phone: '', apiKey: '' }
   }
 };
