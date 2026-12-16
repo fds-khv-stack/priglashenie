@@ -1,5 +1,5 @@
-/* Настройки из ссылки: #d=<base64url(JSON)>&preview
-   Загружается между config.js и app.js — дополняет window.CONFIG тем, что собрано в конструкторе. */
+/* Темы оформления (VIBES) и применение темы из js/config.js.
+   Загружается между config.js и app.js. */
 (function () {
   var C = window.CONFIG || (window.CONFIG = {});
 
@@ -43,73 +43,19 @@
     }
   };
 
-  /* ---------- разбор ссылки ---------- */
-  function b64ToBytes(s) {
-    s = s.replace(/-/g, '+').replace(/_/g, '/');
-    while (s.length % 4) s += '=';
-    var bin = atob(s), bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return bytes;
-  }
-  function fromB64(s) {
-    return JSON.parse(new TextDecoder().decode(b64ToBytes(s)));
-  }
-
-  /* ---------- применяем вайб ---------- */
-  function applyVibe() {
-    var v = (window.VIBES[C.theme] || window.VIBES.coral);
-    var r = document.documentElement.style;
-    r.setProperty('--grad', v.grad);
-    r.setProperty('--coral', v.coral);
-    r.setProperty('--peach', v.peach);
-    r.setProperty('--ink', v.ink);
-    r.setProperty('--soft', v.soft);
-    r.setProperty('--card', v.card);
-    r.setProperty('--line', v.line);
-    document.documentElement.setAttribute('data-font', C.font || 'geo');
-    document.documentElement.setAttribute('data-dark', v.dark ? '1' : '0');
-    if (!C.glyphs || !C.glyphs.length) C.glyphs = v.glyphs;
-    C.font = C.font || 'geo';
-    C.theme = C.theme || 'coral';
-  }
-
-  function done() {
-    var hash = location.hash || '';
-    /* режим превью в конструкторе: ответы никуда не отправляем */
-    if (/preview/.test(hash)) C.delivery = Object.assign({}, C.delivery || {}, { channel: 'none' });
-    if (/skip/.test(hash)) C.previewSkip = true;
-    applyVibe();
-    window.__cfgReady = true;
-    document.dispatchEvent(new Event('cfgready'));
-  }
-
-  /* #z=… — сжатая ссылка (deflate-raw), #d=… — без сжатия */
-  var hash = location.hash || '';
-  var mz = hash.match(/[#&]z=([^&]+)/);
-  var md = hash.match(/[#&]d=([^&]+)/);
-
-  if (mz && typeof DecompressionStream !== 'undefined') {
-    window.__cfgReady = false;
-    try {
-      var bytes = b64ToBytes(decodeURIComponent(mz[1]));
-      var ds = new DecompressionStream('deflate-raw');
-      var stream = new Blob([bytes]).stream().pipeThrough(ds);
-      new Response(stream).json().then(function (data) {
-        Object.assign(C, data);
-        done();
-      }).catch(function (e) {
-        console.warn('[invite] z-ссылка не разобрана', e);
-        done();
-      });
-    } catch (e) {
-      console.warn('[invite] z-ссылка не разобрана', e);
-      done();
-    }
-  } else {
-    if (md) {
-      try { Object.assign(C, fromB64(decodeURIComponent(md[1]))); }
-      catch (e) { console.warn('[invite] ссылка не разобрана', e); }
-    }
-    done();
-  }
+  /* ---------- применяем тему из CONFIG ---------- */
+  var v = (window.VIBES[C.theme] || window.VIBES.coral);
+  var r = document.documentElement.style;
+  r.setProperty('--grad', v.grad);
+  r.setProperty('--coral', v.coral);
+  r.setProperty('--peach', v.peach);
+  r.setProperty('--ink', v.ink);
+  r.setProperty('--soft', v.soft);
+  r.setProperty('--card', v.card);
+  r.setProperty('--line', v.line);
+  document.documentElement.setAttribute('data-font', C.font || 'geo');
+  document.documentElement.setAttribute('data-dark', v.dark ? '1' : '0');
+  if (!C.glyphs || !C.glyphs.length) C.glyphs = v.glyphs;
+  C.font = C.font || 'geo';
+  C.theme = C.theme || 'coral';
 })();

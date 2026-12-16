@@ -378,23 +378,22 @@ function finish() {
 async function sendAnswer(text) {
   const d = C.delivery || {};
   const ch = d.channel || 'none';
-  const preview = !!C.previewSkip;
   try {
-    if (!preview && ch === 'telegram' && d.tg && d.tg.token && d.tg.chat) {
+    if (ch === 'telegram' && d.tg && d.tg.token && d.tg.chat) {
       const r = await fetch('https://api.telegram.org/bot' + d.tg.token + '/sendMessage', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chat_id: d.tg.chat, text, disable_web_page_preview: true })
       });
       if (!r.ok) console.warn('[invite] telegram ответ:', r.status);
-    } else if (!preview && ch === 'email' && d.email) {
+    } else if (ch === 'email' && d.email) {
       const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(d.email), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ _subject: 'Ответ на приглашение 💌', message: text })
       });
       if (!r.ok) console.warn('[invite] email ответ:', r.status);
-    } else if (!preview && ch === 'max' && d.max && d.max.token && (d.max.userId || d.max.chatId)) {
+    } else if (ch === 'max' && d.max && d.max.token && (d.max.userId || d.max.chatId)) {
       const to = d.max.userId
         ? 'user_id=' + encodeURIComponent(d.max.userId)
         : 'chat_id=' + encodeURIComponent(d.max.chatId);
@@ -421,12 +420,6 @@ function start() {
   initIntro();
 }
 
-function boot() {
-  petals();
-  brandFoot();
-  // превью из конструктора: сразу к вопросу, без PIN и вступления
-  if (C.previewSkip) first();
-  else start();
-}
-if (window.__cfgReady === false) document.addEventListener('cfgready', boot);
-else boot();
+petals();
+brandFoot();
+start();
